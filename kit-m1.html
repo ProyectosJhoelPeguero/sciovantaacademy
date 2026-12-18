@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit del Estudiante — Módulo 1 | Sciovanta Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy-deep: #021A43;
+      --tech-blue: #077DDC;
+      --cyan: #15A5EB;
+      --navy-mid: #0E3E74;
+      --white: #FFFFFF;
+      --bg-light: #E8EEF6;
+      --bg-page: #F4F7FB;
+      --line: #B7C4D9;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 28px rgba(2, 26, 67, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--navy-deep);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(2, 26, 67, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(183, 196, 217, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--bg-light);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--navy-mid);
+      color: var(--white);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--tech-blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: #0669BA;
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--navy-deep);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-light);
+    }
+
+    .btn-copy {
+      background-color: var(--bg-light);
+      color: var(--navy-deep);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--tech-blue);
+      border-color: var(--tech-blue);
+      color: var(--white);
+    }
+
+    .btn-copy.copied {
+      background-color: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: var(--white);
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 2px solid rgba(21, 165, 235, 0.22);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--bg-light);
+      max-width: 720px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .pill-maas {
+      background-color: var(--navy-deep);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Section card */
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bg-light);
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tech-blue);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 24px);
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .lead {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--navy-mid);
+    }
+
+    /* Case vignette */
+    .case-box {
+      background-color: var(--bg-light);
+      border-left: 5px solid var(--tech-blue);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .case-quote {
+      margin: 14px 0 0;
+      padding: 14px 18px;
+      background-color: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy-deep);
+      font-style: italic;
+    }
+
+    .objectives {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .obj-item {
+      background-color: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .obj-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--tech-blue);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .obj-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--navy-deep);
+    }
+
+    /* Non-ionizing highlight callout */
+    .non-ionizing-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background-color: var(--bg-light);
+      border: 2px solid var(--navy-mid);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+
+    .trefoil-crossed {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .non-ionizing-bar strong {
+      color: var(--navy-deep);
+    }
+
+    .non-ionizing-bar p {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: var(--navy-mid);
+    }
+
+    /* Interactive PR-M1-A1 Table (zero horizontal overflow) */
+    .worksheet-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .save-status {
+      font-size: 12px;
+      color: var(--navy-mid);
+      font-weight: 500;
+    }
+
+    .worksheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 18px;
+    }
+
+    .worksheet-table th {
+      background-color: var(--navy-deep);
+      color: var(--white);
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 10px;
+      vertical-align: bottom;
+      line-height: 1.3;
+    }
+
+    .worksheet-table th:first-child {
+      width: 12%;
+      border-top-left-radius: var(--radius-sm);
+    }
+
+    .worksheet-table th:nth-child(2) {
+      width: 30%;
+    }
+
+    .worksheet-table th:nth-child(3) {
+      width: 18%;
+    }
+
+    .worksheet-table th:last-child {
+      width: 40%;
+      border-top-right-radius: var(--radius-sm);
+    }
+
+    .worksheet-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--bg-light);
+      vertical-align: top;
+      background-color: var(--white);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-light);
+      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .rank-badge span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy-mid);
+      margin-top: 2px;
+    }
+
+    .cell-input {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--navy-deep);
+      background-color: var(--bg-page);
+      border: 1.5px dashed var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cell-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--tech-blue);
+      background-color: var(--white);
+    }
+
+    .cell-input.mono {
+      font-family: var(--font-mono);
+    }
+
+    .auto-equiv {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-mid);
+      min-height: 18px;
+    }
+
+    /* Balanced 3-column tip grid (zero orphan card) */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .tip-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .tip-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--navy-mid);
+    }
+
+    /* Pocket converter */
+    .converter {
+      background-color: var(--navy-deep);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .converter h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .converter-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--bg-light);
+    }
+
+    .conv-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1.2fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .conv-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .conv-field select,
+    .conv-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--navy-mid);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 14px;
+    }
+
+    .conv-field select option {
+      background-color: var(--navy-deep);
+      color: var(--white);
+    }
+
+    .conv-field input:focus,
+    .conv-field select:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .conv-output {
+      background-color: var(--navy-mid);
+      border: 1.5px solid var(--tech-blue);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .conv-stat {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    .conv-script {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--white);
+      max-width: 720px;
+    }
+
+    /* Reference dose table */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .ref-table th {
+      background-color: var(--navy-deep);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+    }
+
+    .ref-table th:first-child {
+      width: 42%;
+      border-top-left-radius: var(--radius-sm);
+    }
+
+    .ref-table th:nth-child(2) {
+      width: 24%;
+    }
+
+    .ref-table th:last-child {
+      width: 34%;
+      border-top-right-radius: var(--radius-sm);
+    }
+
+    .ref-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--bg-light);
+      font-size: 14px;
+      color: var(--navy-deep);
+    }
+
+    .ref-table tr.highlight td {
+      background-color: rgba(7, 125, 220, 0.1);
+      font-weight: 700;
+    }
+
+    .ref-table tr.zero-dose td {
+      background-color: var(--bg-page);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    .badge-case {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--white);
+      background-color: var(--tech-blue);
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .badge-zero {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      background-color: var(--bg-light);
+      border: 1px solid var(--navy-mid);
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .cite {
+      margin: 14px 0 0;
+      font-size: 12.5px;
+      color: var(--navy-mid);
+    }
+
+    /* Reflection prompts */
+    .reflection-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .reflection-item {
+      background-color: var(--bg-page);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reflection-item label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    .reflection-item textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--navy-deep);
+      background-color: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .reflection-item textarea:focus {
+      outline: none;
+      border-color: var(--tech-blue);
+    }
+
+    /* Formula M1 */
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background-color: var(--bg-light);
+      border: 2px solid var(--tech-blue);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .formula-part {
+      background-color: var(--white);
+      border: 1.5px solid var(--navy-mid);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      text-align: center;
+    }
+
+    .formula-plus {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--tech-blue);
+    }
+
+    /* Formato 2: Lo que te van a preguntar cards */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .qa-card {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--white);
+    }
+
+    .qa-head {
+      background-color: var(--bg-light);
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .qa-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .qa-question {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .qa-body {
+      padding: 16px 18px;
+      font-size: 14.5px;
+      color: var(--navy-deep);
+    }
+
+    .qa-body p {
+      margin: 0 0 8px;
+    }
+
+    .qa-avoid {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background-color: var(--bg-page);
+      border-left: 4px solid var(--navy-mid);
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: var(--navy-mid);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--navy-mid);
+      padding: 20px 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer strong {
+      color: var(--navy-deep);
+    }
+
+    /* Mobile responsiveness (zero horizontal overflow) */
+    @media (max-width: 860px) {
+      .objectives,
+      .tips-grid,
+      .conv-grid,
+      .reflection-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px 22px;
+      }
+
+      .card,
+      .converter {
+        padding: 20px 18px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-nav {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      /* Stack PR-M1-A1 worksheet cleanly as cards on narrow screens */
+      .worksheet-table thead {
+        display: none;
+      }
+
+      .worksheet-table,
+      .worksheet-table tbody,
+      .worksheet-table tr,
+      .worksheet-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .worksheet-table tr {
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 12px;
+        margin-bottom: 12px;
+        background-color: var(--bg-page);
+      }
+
+      .worksheet-table td {
+        border: none;
+        padding: 6px 0;
+        background: transparent;
+      }
+
+      .worksheet-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--navy-mid);
+        margin-bottom: 4px;
+      }
+
+      .rank-badge {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px 12px;
+      }
+
+      .ref-table th,
+      .ref-table td {
+        padding: 10px 8px;
+        font-size: 12.5px;
+        word-break: break-word;
+      }
+
+      .badge-case,
+      .badge-zero {
+        display: block;
+        margin: 4px 0 0;
+        width: fit-content;
+      }
+    }
+
+    /* Clean print / PDF styling */
+    @media print {
+      body {
+        background-color: var(--white);
+      }
+
+      .topbar,
+      .no-print {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        gap: 16px;
+      }
+
+      .card,
+      .hero,
+      .converter {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .qa-card,
+      .reflection-item,
+      .tip-card {
+        break-inside: avoid;
+      }
+
+      .cell-input,
+      textarea {
+        border: 1px solid var(--line) !important;
+        background-color: var(--white) !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-dot"></span>
+        <span>SCIOVANTA ACADEMY · M1</span>
+      </div>
+      <nav class="topbar-nav" aria-label="Secciones del kit">
+        <a class="nav-link" href="#caso">El caso</a>
+        <a class="nav-link" href="#actividad">Actividad</a>
+        <a class="nav-link" href="#calculadora">Calculadora</a>
+        <a class="nav-link" href="#referencia">Tabla</a>
+        <a class="nav-link" href="#preguntas">Guiones</a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          Imprimir / Guardar PDF
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">Protección Radiológica para Personal de Salud</div>
+      <h1>Kit del Estudiante — Módulo 1</h1>
+      <p class="hero-sub">
+        <strong>La pregunta de la madre.</strong> Herramienta operativa para distinguir dónde hay radiación ionizante, dimensionar dosis en tiempo de radiación natural y responder con precisión y sin tecnicismos.
+      </p>
+      <div class="hero-meta">
+        <span class="pill pill-maas">Firma MAAS v2.0</span>
+        <span class="pill">Guardado automático local</span>
+        <span class="pill">Listo para consulta o PDF</span>
+      </div>
+    </section>
+
+    <!-- Caso del módulo -->
+    <section class="card" id="caso">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Tramo 1 · Apertura por caso</div>
+          <h2>El caso del módulo: Hospital General San Rafael</h2>
+        </div>
+      </div>
+
+      <div class="case-box">
+        <p style="margin:0;">
+          Servicio de Emergencias. La <strong>Dra. Camila Reyes</strong> (médica general, recién designada responsable de protección radiológica del servicio) recibe a un <strong>niño de 6 años</strong> que se cayó de la bicicleta. Tiene el brazo izquierdo inmovilizado con férula y no deja de llorar. El residente ordena una <strong>radiografía de antebrazo</strong>. Cuando Camila camina hacia la sala de rayos X, la madre la detiene en el pasillo:
+        </p>
+        <blockquote class="case-quote">
+          «Doctora, ¿esto es peligroso? Mi hermana dice que las radiografías dan cáncer. Y él está muy pequeño.»
+        </blockquote>
+      </div>
+
+      <p class="lead">
+        <strong>Qué lograrás con este kit (y conservarás para tu consulta):</strong>
+      </p>
+      <div class="objectives">
+        <div class="obj-item">
+          <div class="obj-num">1</div>
+          <p>Separar con claridad los equipos que emiten radiación ionizante de los que <strong>no irradian</strong> (ecografía y resonancia magnética).</p>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">2</div>
+          <p>Comparar dosis efectiva (<strong>mSv</strong>) contra el fondo natural mundial de referencia (<strong>2.4 mSv/año</strong>) en unidades de tiempo.</p>
+        </div>
+        <div class="obj-item">
+          <div class="obj-num">3</div>
+          <p>Responder las <strong>3 preguntas reales</strong> del entorno usando la fórmula: <em>magnitud en tiempo + razón clínica del estudio</em>.</p>
+        </div>
+      </div>
+
+      <div class="non-ionizing-bar">
+        <svg class="trefoil-crossed" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" fill="#F4C430" fill-opacity="0.3" stroke="#B7C4D9" stroke-width="2" />
+          <circle cx="32" cy="32" r="5" fill="#0E3E74" fill-opacity="0.45" />
+          <path d="M32 24 L23 13 A17 17 0 0 1 41 13 Z" fill="#0E3E74" fill-opacity="0.45" />
+          <path d="M39 36 L52 36 A17 17 0 0 1 44 49 Z" fill="#0E3E74" fill-opacity="0.45" />
+          <path d="M25 36 L20 49 A17 17 0 0 1 12 36 Z" fill="#0E3E74" fill-opacity="0.45" />
+          <line x1="12" y1="12" x2="52" y2="52" stroke="#0E3E74" stroke-width="6" stroke-linecap="round" />
+          <line x1="52" y1="12" x2="12" y2="52" stroke="#0E3E74" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <div>
+          <strong>Recordatorio rápido: Ecografía y Resonancia Magnética = 0 mSv</strong>
+          <p>La ecografía utiliza ondas de sonido y la resonancia magnética utiliza campos magnéticos y ondas de radio. Ninguna arranca electrones ni irradia al paciente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actividad interactiva PR-M1-A1 -->
+    <section class="card" id="actividad">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Actividad de aplicación · PR-M1-A1</div>
+          <h2>Ordena 5 estudios frecuentes en tu práctica</h2>
+        </div>
+        <div class="worksheet-actions no-print">
+          <span class="save-status" id="saveStatus">Listo para completar</span>
+          <button type="button" class="btn btn-secondary" id="sortBtn">Ordenar por dosis</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">Limpiar</button>
+        </div>
+      </div>
+
+      <p class="lead">
+        Escribe 5 estudios que indiques, asistas o encuentres con frecuencia, anota su dosis aproximada en <strong>mSv</strong> (puedes apoyarte en la tabla de referencia) y ordénalos de <strong>mayor dosis (1)</strong> a <strong>menor dosis (5)</strong>. Tus datos se guardan automáticamente en este navegador.
+      </p>
+
+      <datalist id="estudios-list">
+        <option value="TC de cuerpo completo" data-dose="20"></option>
+        <option value="TC de abdomen y pelvis" data-dose="9.1"></option>
+        <option value="TC de tórax" data-dose="6"></option>
+        <option value="Rx de abdomen" data-dose="0.7"></option>
+        <option value="Rx de columna lumbar" data-dose="0.6"></option>
+        <option value="Mamografía (bilateral)" data-dose="0.4"></option>
+        <option value="Rx de tórax (PA)" data-dose="0.02"></option>
+        <option value="Rx de antebrazo" data-dose="0.0011"></option>
+        <option value="Ecografía obstétrica" data-dose="0"></option>
+        <option value="Resonancia magnética" data-dose="0"></option>
+      </datalist>
+
+      <table class="worksheet-table" aria-label="Tabla interactiva PR-M1-A1">
+        <thead>
+          <tr>
+            <th>Rango</th>
+            <th>Estudio radiológico</th>
+            <th>Dosis efectiva (mSv)</th>
+            <th>Comparación con el fondo natural (tu nota)</th>
+          </tr>
+        </thead>
+        <tbody id="worksheetBody"></tbody>
+      </table>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h3>¿No sabes la dosis exacta?</h3>
+          <p>Usa la tabla de referencia de abajo y elige el estudio más parecido al de tu práctica como aproximación.</p>
+        </div>
+        <div class="tip-card">
+          <h3>Fondo natural: 2.4 mSv/año</h3>
+          <p>Divide la dosis entre <strong>2.4</strong> para obtener la fracción del año. Ej.: <code>0.02 / 2.4 ≈ 0.0083 años ≈ 3 días</code>.</p>
+        </div>
+        <div class="tip-card">
+          <h3>Lo que importa es el orden</h3>
+          <p>Memorizar decimales no te ayuda el lunes; distinguir la escala (horas, días, meses o años) sí transforma tu respuesta.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora rápida de consulta -->
+    <section class="converter" id="calculadora">
+      <h2>Calculadora rápida de consulta (Magnitud + Razón)</h2>
+      <p class="converter-sub">
+        Convierte cualquier dosis efectiva (<strong>mSv</strong>) a tiempo de radiación natural (promedio mundial UNSCEAR: <code>2.4 mSv/año</code>) y obtén una frase lista para explicar al paciente.
+      </p>
+
+      <div class="conv-grid">
+        <div class="conv-field">
+          <label for="calcPreset">Estudio rápido</label>
+          <select id="calcPreset">
+            <option value="0.0011|radiografía de antebrazo|sin ver el hueso no sabemos si hay que inmovilizarlo">Rx de antebrazo (0.0011 mSv)</option>
+            <option value="0.02|radiografía de tórax|necesitamos descartar infección o problema pulmonar">Rx de tórax PA (0.02 mSv)</option>
+            <option value="0.4|mamografía bilateral|es un estudio de detección que permite identificar cambios a tiempo">Mamografía bilateral (0.4 mSv)</option>
+            <option value="0.6|radiografía de columna lumbar|debemos valorar la alineación y descartar lesión ósea">Rx columna lumbar (0.6 mSv)</option>
+            <option value="0.7|radiografía de abdomen|nos permite evaluar signos que no se definen solo con la exploración">Rx de abdomen (0.7 mSv)</option>
+            <option value="6|tomografía de tórax|aporta detalle interno necesario para definir el tratamiento">TC de tórax (≈ 6 mSv)</option>
+            <option value="9.1|tomografía de abdomen y pelvis|nos da la imagen necesaria para tomar una decisión clínica segura">TC de abdomen/pelvis (9.1 mSv)</option>
+            <option value="0|ecografía|nos permite evaluar con ondas de sonido sin radiación ionizante">Ecografía (0 mSv)</option>
+            <option value="0|resonancia magnética|trabaja con campos magnéticos y ondas de radio sin irradiarlo">Resonancia magnética (0 mSv)</option>
+            <option value="custom">Otro valor (manual)</option>
+          </select>
+        </div>
+
+        <div class="conv-field">
+          <label for="calcDose">Dosis efectiva (mSv)</label>
+          <input id="calcDose" type="number" min="0" step="0.0001" value="0.0011" />
+        </div>
+
+        <div class="conv-field">
+          <label for="calcReason">Razón clínica del estudio</label>
+          <input id="calcReason" type="text" value="sin ver el hueso no sabemos si hay que inmovilizarlo" />
+        </div>
+      </div>
+
+      <div class="conv-output">
+        <div>
+          <div class="conv-stat" id="convEquiv">≈ 4.0 horas de fondo natural</div>
+          <p class="conv-script" id="convScript">
+            «Esta radiografía de antebrazo equivale a unas 4 horas de la radiación natural que recibimos todos por vivir donde vivimos. La indicamos porque sin ver el hueso no sabemos si hay que inmovilizarlo.»
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary no-print" id="copyCalcBtn">Copiar frase</button>
+      </div>
+    </section>
+
+    <!-- Tabla de referencia (orden estrictamente ascendente) -->
+    <section class="card" id="referencia">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Referencia de bolsillo</div>
+          <h2>Tabla de referencia — Dosis por estudio</h2>
+        </div>
+      </div>
+
+      <p class="lead">
+        Valores aproximados de dosis efectiva en adulto ordenados de <strong>menor a mayor</strong>. En niños, los tejidos en crecimiento presentan mayor radiosensibilidad, por lo que la indicación debe ser siempre justificada y optimizada.
+      </p>
+
+      <table class="ref-table" aria-label="Tabla de dosis por estudio radiológico en orden ascendente">
+        <thead>
+          <tr>
+            <th>Estudio</th>
+            <th>Dosis efectiva (mSv)</th>
+            <th>Equivalente aprox. (fondo natural)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="zero-dose">
+            <td>Ecografía / Resonancia magnética <span class="badge-zero">No ionizante</span></td>
+            <td class="mono">0 mSv</td>
+            <td>Sin radiación ionizante</td>
+          </tr>
+          <tr class="highlight">
+            <td>Rx de antebrazo <span class="badge-case">Caso M1</span></td>
+            <td class="mono">0.0011 mSv</td>
+            <td>≈ 4 horas</td>
+          </tr>
+          <tr>
+            <td>Rx de otras extremidades</td>
+            <td class="mono">&lt; 0.01 mSv</td>
+            <td>&lt; 1.5 días</td>
+          </tr>
+          <tr>
+            <td>Rx de tórax (PA)</td>
+            <td class="mono">0.02 mSv</td>
+            <td>≈ 3 días</td>
+          </tr>
+          <tr>
+            <td>Mamografía (bilateral)</td>
+            <td class="mono">0.4 mSv</td>
+            <td>≈ 2 meses</td>
+          </tr>
+          <tr>
+            <td>Rx de columna lumbar</td>
+            <td class="mono">0.6 mSv</td>
+            <td>≈ 3 meses</td>
+          </tr>
+          <tr>
+            <td>Rx de abdomen</td>
+            <td class="mono">0.7 mSv</td>
+            <td>≈ 3.5 meses</td>
+          </tr>
+          <tr>
+            <td>TC de tórax</td>
+            <td class="mono">5–7 mSv</td>
+            <td>≈ 2–3 años</td>
+          </tr>
+          <tr>
+            <td>TC de abdomen y pelvis</td>
+            <td class="mono">9.1 mSv</td>
+            <td>≈ 3.8 años (cerca de 4 años)</td>
+          </tr>
+          <tr>
+            <td>TC de cuerpo completo</td>
+            <td class="mono">~20 mSv</td>
+            <td>≈ 8.3 años</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="cite">
+        <strong>Fuentes y notas:</strong> Fondo natural mundial promedio: <strong>2.4 mSv/año</strong> (UNSCEAR 2013; rango regional típico ~1 a 13 mSv/año). Principio de justificación sin límite anual fijo para exposición médica: <strong>ICRP 103</strong>. Valores de dosis por estudio en revisión continua contra informes ICRP / UNSCEAR vigentes.
+      </p>
+    </section>
+
+    <!-- Preguntas de reflexión -->
+    <section class="card" id="reflexion">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Autoevaluación sin nota</div>
+          <h2>Preguntas de reflexión</h2>
+        </div>
+      </div>
+      <p class="lead">
+        Estas respuestas son solo para ti (no se envían ni se califican). Se guardan en tu navegador o puedes escribirlas tras imprimir el PDF.
+      </p>
+
+      <div class="reflection-list">
+        <div class="reflection-item">
+          <label for="ref1">1. ¿Cuál de los 5 estudios de tu lista te sorprendió más por su dosis real?</label>
+          <textarea id="ref1" data-store="ref1" placeholder="Anota tu reflexión..."></textarea>
+        </div>
+        <div class="reflection-item">
+          <label for="ref2">2. ¿Alguna vez escuchaste miedo hacia una ecografía o una resonancia magnética? ¿Cómo lo abordarías hoy?</label>
+          <textarea id="ref2" data-store="ref2" placeholder="Anota tu reflexión..."></textarea>
+        </div>
+        <div class="reflection-item">
+          <label for="ref3">3. ¿Por qué dar una cifra en «milisievert» o citar el límite del público no ayuda a una madre preocupada en el pasillo?</label>
+          <textarea id="ref3" data-store="ref3" placeholder="Anota tu reflexión..."></textarea>
+        </div>
+        <div class="reflection-item">
+          <label for="ref4">4. ¿Qué frase exacta usarás el lunes cuando te pregunten si una radiografía «es peligrosa»?</label>
+          <textarea id="ref4" data-store="ref4" placeholder="Escribe tu propio guion corto..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formato 2: Lo que te van a preguntar (alineado con PR-M1-L3) -->
+    <section class="card" id="preguntas">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Formato de firma · Cierre del Módulo 1</div>
+          <h2>Lo que te van a preguntar</h2>
+        </div>
+        <span class="pill pill-maas" style="border-color: var(--navy-deep);">Firma MAAS</span>
+      </div>
+
+      <div class="formula-bar">
+        <div class="formula-part">Magnitud en una unidad que la persona ya maneja (tiempo)</div>
+        <span class="formula-plus">+</span>
+        <div class="formula-part">La razón clínica del estudio</div>
+      </div>
+
+      <div class="qa-list">
+        <article class="qa-card">
+          <div class="qa-head">
+            <div>
+              <div class="qa-role">Madre de paciente pediátrico</div>
+              <div class="qa-question">«¿Esta radiografía le va a dar cáncer a mi hijo?»</div>
+            </div>
+            <button type="button" class="btn btn-copy no-print" data-copy-target="script1">Copiar guion</button>
+          </div>
+          <div class="qa-body">
+            <p id="script1">
+              «Entiendo su pregunta. Esta radiografía de antebrazo equivale a unas cuatro horas de la radiación natural que usted y su hijo reciben de todos modos, solo por vivir donde viven. Se la indicamos porque, sin ver el hueso, no sabemos si hay que inmovilizarlo.»
+            </p>
+            <div class="qa-avoid">
+              <strong>Evita decir:</strong> «No, es completamente seguro, no se preocupe». Negar un riesgo pequeño erosiona la confianza; lo que la madre necesita es proporción. (Ej. para una Rx de tórax: «unos tres días» + motivo clínico.)
+            </div>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <div class="qa-head">
+            <div>
+              <div class="qa-role">Paciente adulto</div>
+              <div class="qa-question">«¿Cuántas radiografías puedo hacerme al año?»</div>
+            </div>
+            <button type="button" class="btn btn-copy no-print" data-copy-target="script2">Copiar guion</button>
+          </div>
+          <div class="qa-body">
+            <p id="script2">
+              «No existe una cuota personal de estudios para pacientes. Los límites anuales gobiernan la exposición del público y de los trabajadores, no la de un paciente que se realiza un estudio indicado. Cada estudio se justifica por lo que aporta a la decisión clínica: la pregunta útil no es cuántas lleva, sino si esta ayuda a decidir.»
+            </p>
+            <div class="qa-avoid">
+              <strong>Evita decir:</strong> el límite anual del público como si fuera un techo médico, o «hágase las que le indiquen» sin explicar el criterio.
+            </div>
+          </div>
+        </article>
+
+        <article class="qa-card">
+          <div class="qa-head">
+            <div>
+              <div class="qa-role">Familiar, en una reunión</div>
+              <div class="qa-question">«¿Y tú no te enfermas trabajando ahí?»</div>
+            </div>
+            <button type="button" class="btn btn-copy no-print" data-copy-target="script3">Copiar guion</button>
+          </div>
+          <div class="qa-body">
+            <p id="script3">
+              «Mi exposición se mide de forma continua con un dosímetro, existe un límite anual para quienes trabajamos con radiación, y se mantiene bajo control con tres hábitos: tiempo, distancia y blindaje.»
+            </p>
+            <div class="qa-avoid">
+              <strong>Evita decir:</strong> bromas o un «para nada». Es una pregunta de cariño disfrazada de curiosidad; respóndela con calma y en corto.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>© 2026 Sciovanta Academy</strong> · <em>«Conocimiento de vanguardia»</em> · Curso: Protección Radiológica para Personal de Salud<br />
+      Hospital General San Rafael es una institución ficticia con fines educativos.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const ANNUAL_BG_MSV = 2.4;
+      const STORAGE_KEY = "sciovanta_pr_m1_kit_v1";
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const st = document.getElementById("saveStatus");
+          if (st) st.textContent = "Guardado automáticamente";
+        } catch (e) {
+          /* ignore storage quota errors */
+        }
+      }
+
+      function formatEquivalent(dose) {
+        if (Number.isNaN(dose) || dose < 0) return "";
+        if (dose === 0) return "0 — Sin radiación ionizante";
+        const years = dose / ANNUAL_BG_MSV;
+        const hours = years * 365 * 24;
+        const days = years * 365;
+        const months = years * 12;
+
+        if (hours < 48) {
+          const rounded = hours < 10 ? hours.toFixed(1) : Math.round(hours).toString();
+          return "≈ " + rounded + (rounded === "1.0" ? " hora" : " horas") + " de fondo natural";
+        }
+        if (days < 45) {
+          const rounded = days < 10 ? days.toFixed(1) : Math.round(days).toString();
+          return "≈ " + rounded + " días de fondo natural";
+        }
+        if (months < 18) {
+          return "≈ " + months.toFixed(1) + " meses de fondo natural";
+        }
+        return "≈ " + years.toFixed(1) + " años de fondo natural";
+      }
+
+      // Build PR-M1-A1 5-row interactive worksheet
+      const rankLabels = [
+        { num: 1, hint: "Mayor dosis" },
+        { num: 2, hint: "" },
+        { num: 3, hint: "" },
+        { num: 4, hint: "" },
+        { num: 5, hint: "Menor dosis" },
+      ];
+
+      const state = loadState();
+      if (!Array.isArray(state.rows) || state.rows.length !== 5) {
+        state.rows = [
+          { study: "", dose: "", note: "" },
+          { study: "", dose: "", note: "" },
+          { study: "", dose: "", note: "" },
+          { study: "", dose: "", note: "" },
+          { study: "", dose: "", note: "" },
+        ];
+      }
+
+      const tbody = document.getElementById("worksheetBody");
+
+      function renderRows() {
+        tbody.innerHTML = "";
+        state.rows.forEach((row, idx) => {
+          const tr = document.createElement("tr");
+          const doseNum = row.dose !== "" ? parseFloat(row.dose) : NaN;
+          const equivText = !Number.isNaN(doseNum) ? formatEquivalent(doseNum) : "";
+
+          tr.innerHTML = `
+            <td data-label="Rango">
+              <div class="rank-badge">
+                ${rankLabels[idx].num}
+                ${rankLabels[idx].hint ? `<span>${rankLabels[idx].hint}</span>` : ""}
+              </div>
+            </td>
+            <td data-label="Estudio radiológico">
+              <input
+                type="text"
+                class="cell-input"
+                list="estudios-list"
+                data-row="${idx}"
+                data-field="study"
+                placeholder="Escribe o elige un estudio..."
+                value="${escapeHtml(row.study)}"
+              />
+            </td>
+            <td data-label="Dosis efectiva (mSv)">
+              <input
+                type="number"
+                step="0.0001"
+                min="0"
+                class="cell-input mono"
+                data-row="${idx}"
+                data-field="dose"
+                placeholder="Ej. 0.02"
+                value="${escapeHtml(row.dose)}"
+              />
+              <div class="auto-equiv" id="equiv-${idx}">${equivText}</div>
+            </td>
+            <td data-label="Comparación con el fondo natural">
+              <input
+                type="text"
+                class="cell-input"
+                data-row="${idx}"
+                data-field="note"
+                placeholder="¿Cómo se lo explicarías a un paciente?"
+                value="${escapeHtml(row.note)}"
+              />
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Auto-fill dose when selecting from datalist
+      const studyDefaults = {};
+      document.querySelectorAll("#estudios-list option").forEach((opt) => {
+        studyDefaults[opt.value.toLowerCase()] = opt.getAttribute("data-dose");
+      });
+
+      tbody.addEventListener("input", (e) => {
+        const el = e.target;
+        if (!el.dataset || el.dataset.row === undefined) return;
+        const idx = parseInt(el.dataset.row, 10);
+        const field = el.dataset.field;
+        state.rows[idx][field] = el.value;
+
+        if (field === "study") {
+          const preset = studyDefaults[el.value.trim().toLowerCase()];
+          if (preset !== undefined && state.rows[idx].dose === "") {
+            state.rows[idx].dose = preset;
+            const doseInput = tbody.querySelector(`input[data-row="${idx}"][data-field="dose"]`);
+            if (doseInput) doseInput.value = preset;
+          }
+        }
+
+        const doseVal = state.rows[idx].dose !== "" ? parseFloat(state.rows[idx].dose) : NaN;
+        const equivEl = document.getElementById(`equiv-${idx}`);
+        if (equivEl) {
+          equivEl.textContent = !Number.isNaN(doseVal) ? formatEquivalent(doseVal) : "";
+        }
+
+        saveState(state);
+      });
+
+      document.getElementById("sortBtn").addEventListener("click", () => {
+        state.rows.sort((a, b) => {
+          const da = a.dose !== "" ? parseFloat(a.dose) : -1;
+          const db = b.dose !== "" ? parseFloat(b.dose) : -1;
+          return db - da;
+        });
+        saveState(state);
+        renderRows();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        state.rows = state.rows.map(() => ({ study: "", dose: "", note: "" }));
+        saveState(state);
+        renderRows();
+      });
+
+      renderRows();
+
+      // Reflection persistence
+      document.querySelectorAll("textarea[data-store]").forEach((ta) => {
+        const key = ta.dataset.store;
+        if (state[key]) ta.value = state[key];
+        ta.addEventListener("input", () => {
+          state[key] = ta.value;
+          saveState(state);
+        });
+      });
+
+      // Pocket converter
+      const calcPreset = document.getElementById("calcPreset");
+      const calcDose = document.getElementById("calcDose");
+      const calcReason = document.getElementById("calcReason");
+      const convEquiv = document.getElementById("convEquiv");
+      const convScript = document.getElementById("convScript");
+
+      function updateConverter() {
+        const dose = parseFloat(calcDose.value);
+        const reason = calcReason.value.trim() || "es necesaria para tomar una decisión clínica";
+        const presetVal = calcPreset.value;
+        const studyName =
+          presetVal !== "custom" ? presetVal.split("|")[1] : "este estudio";
+
+        if (Number.isNaN(dose) || dose < 0) {
+          convEquiv.textContent = "Ingresa una dosis válida (mSv)";
+          convScript.textContent = "";
+          return;
+        }
+        const eq = formatEquivalent(dose);
+        convEquiv.textContent = eq;
+
+        if (dose === 0) {
+          convScript.textContent =
+            `«Este estudio (${studyName}) no utiliza radiación ionizante: ${reason}.»`;
+        } else {
+          const shortEq = eq.replace(/^≈\s*/, "").replace(/ de fondo natural$/, "");
+          convScript.textContent =
+            `«Esta ${studyName} equivale a unas ${shortEq} de la radiación natural que recibimos todos por vivir donde vivimos. La indicamos porque ${reason}.»`;
+        }
+      }
+
+      calcPreset.addEventListener("change", () => {
+        if (calcPreset.value !== "custom") {
+          const parts = calcPreset.value.split("|");
+          calcDose.value = parts[0];
+          calcReason.value = parts[2];
+        }
+        updateConverter();
+      });
+
+      calcDose.addEventListener("input", () => {
+        updateConverter();
+      });
+      calcReason.addEventListener("input", updateConverter);
+      updateConverter();
+
+      // Copy buttons
+      function copyText(text, btn) {
+        const orig = btn.textContent;
+        const done = () => {
+          btn.textContent = "Copiado";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove("copied");
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          done();
+        } catch (e) {
+          /* ignore */
+        }
+        document.body.removeChild(ta);
+      }
+
+      document.getElementById("copyCalcBtn").addEventListener("click", function () {
+        copyText(convScript.textContent.trim(), this);
+      });
+
+      document.querySelectorAll(".btn-copy[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const target = document.getElementById(this.dataset.copyTarget);
+          if (target) copyText(target.textContent.trim(), this);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
