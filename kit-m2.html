@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kit del Estudiante — Módulo 2 | Sciovanta Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --navy-deep: #021A43;
+      --tech-blue: #077DDC;
+      --cyan: #15A5EB;
+      --navy-mid: #0E3E74;
+      --white: #FFFFFF;
+      --bg-light: #E8EEF6;
+      --bg-page: #F4F7FB;
+      --line: #B7C4D9;
+      --ok-bg: #E6F4EC;
+      --ok-bd: #1C7C47;
+      --ok-tx: #145331;
+      --warn-bg: #FDECEC;
+      --warn-bd: #B42318;
+      --warn-tx: #7A271A;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 28px rgba(2, 26, 67, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--navy-deep);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(2, 26, 67, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(183, 196, 217, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--bg-light);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background-color: var(--navy-mid);
+      color: var(--white);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background-color: var(--tech-blue); color: var(--white); }
+    .btn-primary:hover { background-color: #0669BA; }
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--navy-deep);
+      border: 1.5px solid var(--line);
+    }
+    .btn-secondary:hover { background-color: var(--bg-light); }
+
+    .btn-copy {
+      background-color: var(--bg-light);
+      color: var(--navy-deep);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+    .btn-copy:hover {
+      background-color: var(--tech-blue);
+      border-color: var(--tech-blue);
+      color: var(--white);
+    }
+    .btn-copy.copied {
+      background-color: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: var(--white);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 2px solid rgba(21, 165, 235, 0.22);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--bg-light);
+      max-width: 760px;
+    }
+
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .pill-maas {
+      background-color: var(--navy-deep);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bg-light);
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tech-blue);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 24px);
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .lead { margin: 0 0 16px; font-size: 15px; color: var(--navy-mid); }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .case-box {
+      background-color: var(--bg-light);
+      border-left: 5px solid var(--tech-blue);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .case-box.cyan { border-left-color: var(--cyan); }
+
+    .case-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tech-blue);
+    }
+
+    .case-box p { margin: 0; font-size: 14.5px; color: var(--navy-deep); }
+
+    .case-quote {
+      margin: auto 0 0;
+      padding: 12px 15px;
+      background-color: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-deep);
+      font-style: italic;
+    }
+
+    .route-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .route-step {
+      background: var(--bg-page);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .route-step.active {
+      background: #EBF5FD;
+      border: 2px solid var(--tech-blue);
+    }
+
+    .route-code {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--navy-deep);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .route-step.active .route-code { background: var(--cyan); }
+    .route-label { font-size: 12.5px; font-weight: 700; color: var(--navy-deep); line-height: 1.25; }
+    .route-sub { font-size: 11.5px; color: var(--navy-mid); margin-top: 2px; }
+
+    .callout-link {
+      margin-top: 16px;
+      background: #EBF5FD;
+      border: 1px solid #9CC7EB;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--navy-deep);
+    }
+
+    .formula-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background-color: var(--bg-light);
+      border: 2px solid var(--tech-blue);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .formula-part {
+      background-color: var(--white);
+      border: 1.5px solid var(--navy-mid);
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-deep);
+      text-align: center;
+    }
+
+    .formula-plus { font-size: 24px; font-weight: 700; color: var(--tech-blue); }
+
+    .worksheet-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .save-status { font-size: 12px; color: var(--navy-mid); font-weight: 600; }
+
+    /* Pieza 3 response cards */
+    .qa-list { display: flex; flex-direction: column; gap: 18px; }
+
+    .qa-card {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--white);
+    }
+
+    .qa-head {
+      background-color: var(--bg-light);
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .qa-role {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tech-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .qa-question { font-size: 17px; font-weight: 700; color: var(--navy-deep); }
+
+    .qa-body {
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+    }
+
+    .qa-col-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy-mid);
+      margin-bottom: 6px;
+    }
+
+    .qa-model {
+      font-size: 14.5px;
+      color: var(--navy-deep);
+      margin: 0 0 10px;
+    }
+
+    .qa-avoid {
+      padding: 10px 14px;
+      background-color: var(--bg-page);
+      border-left: 4px solid var(--navy-mid);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--navy-mid);
+    }
+
+    .qa-editor textarea {
+      width: 100%;
+      min-height: 118px;
+      resize: vertical;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--navy-deep);
+      background-color: var(--bg-page);
+      border: 1.5px dashed var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .qa-editor textarea:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--tech-blue);
+      background-color: var(--white);
+    }
+
+    /* Checklist matrix */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .ref-table th {
+      background-color: var(--navy-deep);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+    }
+
+    .ref-table th.chk, .ref-table td.chk { text-align: center; width: 12%; }
+    .ref-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--bg-light);
+      font-size: 14px;
+      color: var(--navy-deep);
+      vertical-align: top;
+    }
+
+    .ref-table tbody tr:nth-child(even) td { background-color: var(--bg-page); }
+    .ref-table td.chk input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--tech-blue); cursor: pointer; }
+    .mono { font-family: var(--font-mono); font-weight: 600; color: var(--tech-blue); }
+
+    /* Interactive 4x3 Self-Check Quiz */
+    .quiz-list { display: flex; flex-direction: column; gap: 16px; }
+    .quiz-item {
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background-color: var(--bg-page);
+    }
+    .quiz-q { font-size: 15px; font-weight: 700; color: var(--navy-deep); margin: 0 0 12px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--line);
+      background-color: var(--white);
+      font-size: 14px;
+      color: var(--navy-deep);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: var(--tech-blue); background-color: #F0F7FE; }
+    .quiz-opt input { margin-top: 3px; accent-color: var(--tech-blue); }
+    .quiz-opt.is-correct { border-color: var(--ok-bd); background-color: var(--ok-bg); color: var(--ok-tx); font-weight: 600; }
+    .quiz-opt.is-wrong { border-color: var(--warn-bd); background-color: var(--warn-bg); color: var(--warn-tx); }
+    .quiz-fb {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--ok-bg); border-left: 4px solid var(--ok-bd); color: var(--ok-tx); }
+    .quiz-fb.no { background: var(--warn-bg); border-left: 4px solid var(--warn-bd); color: var(--warn-tx); }
+
+    .score-bar {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--navy-deep);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .cite { margin: 14px 0 0; font-size: 12.5px; color: var(--navy-mid); }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--navy-mid);
+      padding: 20px 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .footer strong { color: var(--navy-deep); }
+
+    @media (max-width: 860px) {
+      .cases-grid, .qa-body { grid-template-columns: 1fr; }
+      .route-strip { grid-template-columns: repeat(3, 1fr); }
+      .hero { padding: 28px 22px; }
+      .card { padding: 20px 18px; }
+    }
+
+    @media (max-width: 640px) {
+      .route-strip { grid-template-columns: repeat(2, 1fr); }
+      .nav-link { display: none; }
+      .ref-table th, .ref-table td { padding: 9px 8px; font-size: 12.5px; }
+    }
+
+    @media print {
+      body { background-color: var(--white); font-size: 13px; }
+      .topbar, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; gap: 12px; }
+      .hero { padding: 24px 28px; box-shadow: none; break-inside: avoid; }
+      .card { padding: 20px 22px; box-shadow: none; }
+      #caso, #magnitudes { break-inside: avoid; }
+      .qa-card, .quiz-item, .checklist-wrap { box-shadow: none; break-inside: avoid; }
+      .qa-editor textarea { border: 1px solid var(--line) !important; background-color: var(--white) !important; min-height: 76px; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="topbar-dot"></span>
+        <span>SCIOVANTA ACADEMY · M2</span>
+      </div>
+      <nav class="topbar-nav" aria-label="Secciones del kit">
+        <a class="nav-link" href="#caso">El doble caso</a>
+        <a class="nav-link" href="#actividad">Actividad A1</a>
+        <a class="nav-link" href="#autochequeo">Autochequeo</a>
+        <a class="nav-link" href="#magnitudes">Gy vs mSv</a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          Imprimir / Guardar PDF
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Protección Radiológica para Personal de Salud</div>
+      <h1>Kit del Estudiante — Módulo 2</h1>
+      <p class="hero-sub">
+        <strong>Qué puede y qué no puede causar la radiación.</strong> Herramienta práctica (Pieza 3) para separar efectos con umbral (<strong>Gy</strong>) de efectos sin umbral asumido (<strong>mSv</strong>) y dejar listas tus tres respuestas clínicas.
+      </p>
+      <div class="hero-meta">
+        <span class="pill pill-maas">Firma MAAS v2.0</span>
+        <span class="pill">Guardado automático local</span>
+        <span class="pill">Listo para consulta o PDF</span>
+      </div>
+    </section>
+
+    <!-- Doble caso y ruta -->
+    <section class="card" id="caso">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Tramo 1 · Apertura por doble caso</div>
+          <h2>Dos pacientes, dos preguntas distintas</h2>
+        </div>
+      </div>
+
+      <div class="cases-grid">
+        <div class="case-box">
+          <div class="case-tag">Caso 1 · El paciente de la hoja (L0 → L2)</div>
+          <p>
+            10:00 p.m., Emergencias del Hospital General San Rafael. Un hombre de unos 50 años despliega una hoja escrita a mano con sus estudios del año: <strong>2 tomografías de abdomen y 2 radiografías de tórax</strong> (~<strong>18 mSv ≈ 7,5 años</strong> de fondo natural; con una 3.ª TC serían ~<strong>27 mSv ≈ 11 años</strong>).
+          </p>
+          <blockquote class="case-quote">
+            «Doctora, dígame la verdad. ¿Ya pasé el límite del que habla internet?»
+          </blockquote>
+        </div>
+
+        <div class="case-box cyan">
+          <div class="case-tag">Caso 2 · La paciente de la espalda (L0 → L1)</div>
+          <p>
+            Media hora después, sala de curaciones. Una mujer de cuarenta y tantos años muestra en la espalda <strong>piel roja, caliente y con un borde recto</strong>, una semana después de un procedimiento largo guiado por fluoroscopía. Nadie le advirtió que podía ocurrir.
+          </p>
+          <blockquote class="case-quote">
+            «Doctora, ¿esto es de la radiación?»
+          </blockquote>
+        </div>
+      </div>
+
+      <p class="lead" style="margin-bottom:8px;">
+        <strong>Orden de aprendizaje del Módulo 2:</strong> completa la actividad <strong>A1 (Pieza 3)</strong> <em>antes</em> de ver el video final <strong>L3</strong>.
+      </p>
+
+      <div class="route-strip" aria-label="Ruta de aprendizaje Módulo 2">
+        <div class="route-step">
+          <span class="route-code">L0</span>
+          <div class="route-label">El doble caso</div>
+          <div class="route-sub">Video · ~1.5 min</div>
+        </div>
+        <div class="route-step">
+          <span class="route-code">L1</span>
+          <div class="route-label">Con umbral</div>
+          <div class="route-sub">Gray (Gy) · ~6.5 min</div>
+        </div>
+        <div class="route-step">
+          <span class="route-code">L2</span>
+          <div class="route-label">Sin umbral</div>
+          <div class="route-sub">mSv · ~6.5 min</div>
+        </div>
+        <div class="route-step active">
+          <span class="route-code">A1</span>
+          <div class="route-label">Este Kit</div>
+          <div class="route-sub">Pieza 3 · ~8 min</div>
+        </div>
+        <div class="route-step">
+          <span class="route-code">L3</span>
+          <div class="route-label">Resolución</div>
+          <div class="route-sub">3 guiones · ~5 min</div>
+        </div>
+        <div class="route-step">
+          <span class="route-code">Q2</span>
+          <div class="route-label">Quiz M2</div>
+          <div class="route-sub">3 preguntas</div>
+        </div>
+      </div>
+
+      <div class="callout-link no-print">
+        <span><strong>¿Necesitas calcular años de radiación natural para tu servicio?</strong> Usa la calculadora y tabla de referencia de la Pieza 2 del Módulo 1.</span>
+        <a class="btn btn-secondary" href="https://kit.sciovantaacademy.workers.dev/" target="_blank" rel="noopener">Abrir Kit Módulo 1</a>
+      </div>
+    </section>
+
+    <!-- Actividad A1: Pieza 3 -->
+    <section class="card" id="actividad">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Actividad de aplicación · Pieza 3</div>
+          <h2>Tus tres respuestas para «Lo que te van a preguntar»</h2>
+        </div>
+        <div class="worksheet-actions no-print">
+          <span class="save-status" id="saveStatus">Listo para completar</span>
+          <button type="button" class="btn btn-secondary" id="clearBtn">Limpiar</button>
+        </div>
+      </div>
+
+      <p class="lead">
+        Esta actividad no se califica: es tu guion operativo para llevar a tu servicio. Lee la respuesta modelo, identifica las frases que debes evitar y escribe <strong>tu versión</strong> con tus propias palabras. Todo se guarda automáticamente en este navegador.
+      </p>
+
+      <div class="formula-bar">
+        <div class="formula-part">Nombrar el efecto<br /><small style="font-weight:500;color:#0E3E74;">(con umbral · sin umbral · o no aplica)</small></div>
+        <span class="formula-plus">+</span>
+        <div class="formula-part">Decir qué sigue<br /><small style="font-weight:500;color:#0E3E74;">(justificar · documentar y derivar · aclarar)</small></div>
+      </div>
+
+      <div class="qa-list">
+        <!-- Respuesta 1 -->
+        <article class="qa-card">
+          <div class="qa-head">
+            <div>
+              <div class="qa-role">Pregunta 1 · Paciente con varios estudios</div>
+              <div class="qa-question">«Ya me hicieron muchos estudios, ¿se me acumuló la radiación?»</div>
+            </div>
+            <button type="button" class="btn btn-copy no-print" data-copy-target="model1">Copiar modelo</button>
+          </div>
+          <div class="qa-body">
+            <div>
+              <div class="qa-col-label">Respuesta modelo en lenguaje de paciente</div>
+              <p class="qa-model" id="model1">
+                «Sus estudios cuentan, y le puedo decir cuánto es: unos [X] años de la radiación natural que todos recibimos. No hay una línea que se cruce como un límite personal. Lo que hacemos con cada estudio nuevo es revisar si cambia lo que vamos a hacer.»
+              </p>
+              <div class="qa-avoid">
+                <strong>Qué NO decir:</strong> «No se acumula» · «Ya pasó el límite».<br />
+                <em>[X] se calcula con valores típicos en la Pieza 2 del Módulo 1 (ej.: 2 TC de abdomen + 2 Rx de tórax ≈ 18,2 mSv ≈ 7,5 años).</em>
+              </div>
+            </div>
+            <div class="qa-editor">
+              <div class="qa-col-label">Tu versión para tu servicio</div>
+              <textarea data-f="r0" placeholder="Escribe cómo se lo dirías tú, con tus palabras y el trato de tu servicio..."></textarea>
+            </div>
+          </div>
+        </article>
+
+        <!-- Respuesta 2 -->
+        <article class="qa-card">
+          <div class="qa-head">
+            <div>
+              <div class="qa-role">Pregunta 2 · Enrojecimiento tras procedimiento largo</div>
+              <div class="qa-question">«¿Esto es por la radiación?»</div>
+            </div>
+            <button type="button" class="btn btn-copy no-print" data-copy-target="model2">Copiar modelo</button>
+          </div>
+          <div class="qa-body">
+            <div>
+              <div class="qa-col-label">Respuesta modelo en lenguaje de paciente</div>
+              <p class="qa-model" id="model2">
+                «Puede serlo. Es compatible con una reacción de la piel por radiación, y todavía no puedo asegurarlo. Voy a anotarlo, a pedir el registro del procedimiento y a derivarla para seguimiento.»
+              </p>
+              <div class="qa-avoid">
+                <strong>Qué NO decir:</strong> «No pasa nada» · «Seguro fue la radiación». Si pregunta si es grave, explica que depende de la dosis local recibida y que eso se va a averiguar.
+              </div>
+            </div>
+            <div class="qa-editor">
+              <div class="qa-col-label">Tu versión para tu servicio</div>
+              <textarea data-f="r1" placeholder="Escribe cómo se lo dirías tú, sin minimizar ni afirmar sin registro..."></textarea>
+            </div>
+          </div>
+        </article>
+
+        <!-- Respuesta 3 -->
+        <article class="qa-card">
+          <div class="qa-head">
+            <div>
+              <div class="qa-role">Pregunta 3 · Luisa, enfermera de cuidados intensivos</div>
+              <div class="qa-question">«¿Es verdad que la radiación se queda en el cuerpo?»</div>
+            </div>
+            <button type="button" class="btn btn-copy no-print" data-copy-target="model3">Copiar modelo</button>
+          </div>
+          <div class="qa-body">
+            <div>
+              <div class="qa-col-label">Respuesta modelo en lenguaje de paciente / colega</div>
+              <p class="qa-model" id="model3">
+                «Un equipo de rayos X solo emite mientras está encendido: el paciente no queda cargado con radiación. Lo que sí puede quedar es material radiactivo —eso se llama contaminación— y ocurre en medicina nuclear, no en una radiografía ni en una tomografía.»
+              </p>
+              <div class="qa-avoid">
+                <strong>Qué NO decir:</strong> «Sí, se queda» · «No, nunca» (sin hacer la distinción entre irradiación y contaminación).
+              </div>
+            </div>
+            <div class="qa-editor">
+              <div class="qa-col-label">Tu versión para tu servicio</div>
+              <textarea data-f="r2" placeholder="Escribe tu respuesta clara en una o dos frases..."></textarea>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Checklist rápido de las 3 versiones -->
+      <div class="checklist-wrap" style="margin-top:22px;">
+        <div class="qa-col-label" style="margin-bottom:8px;">Lista rápida de verificación de tus 3 versiones</div>
+        <table class="ref-table" aria-label="Lista de verificación de tus tres respuestas">
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th class="chk">Resp. 1</th>
+              <th class="chk">Resp. 2</th>
+              <th class="chk">Resp. 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>¿Usa una unidad o un ejemplo que la persona ya maneja?</td>
+              <td class="chk"><input type="checkbox" data-f="c00" aria-label="Criterio 1, respuesta 1" /></td>
+              <td class="chk"><input type="checkbox" data-f="c01" aria-label="Criterio 1, respuesta 2" /></td>
+              <td class="chk"><input type="checkbox" data-f="c02" aria-label="Criterio 1, respuesta 3" /></td>
+            </tr>
+            <tr>
+              <td>¿Nombra qué tipo de efecto es (con umbral, sin umbral, o no aplica)?</td>
+              <td class="chk"><input type="checkbox" data-f="c10" aria-label="Criterio 2, respuesta 1" /></td>
+              <td class="chk"><input type="checkbox" data-f="c11" aria-label="Criterio 2, respuesta 2" /></td>
+              <td class="chk"><input type="checkbox" data-f="c12" aria-label="Criterio 2, respuesta 3" /></td>
+            </tr>
+            <tr>
+              <td>¿Dice qué sigue (qué se hará a continuación)?</td>
+              <td class="chk"><input type="checkbox" data-f="c20" aria-label="Criterio 3, respuesta 1" /></td>
+              <td class="chk"><input type="checkbox" data-f="c21" aria-label="Criterio 3, respuesta 2" /></td>
+              <td class="chk"><input type="checkbox" data-f="c22" aria-label="Criterio 3, respuesta 3" /></td>
+            </tr>
+            <tr>
+              <td>¿Evita las frases de la sección «Qué NO decir»?</td>
+              <td class="chk"><input type="checkbox" data-f="c30" aria-label="Criterio 4, respuesta 1" /></td>
+              <td class="chk"><input type="checkbox" data-f="c31" aria-label="Criterio 4, respuesta 2" /></td>
+              <td class="chk"><input type="checkbox" data-f="c32" aria-label="Criterio 4, respuesta 3" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Autochequeo interactivo 4 preguntas -->
+    <section class="card" id="autochequeo">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Autochequeo interactivo · Sin nota</div>
+          <h2>Pon a prueba tus criterios antes de L3</h2>
+        </div>
+      </div>
+      <p class="lead">
+        Elige una opción en cada pregunta para recibir retroalimentación inmediata.
+      </p>
+
+      <div class="quiz-list" id="quizList">
+        <div class="quiz-item" data-q="q1" data-correct="b">
+          <p class="quiz-q">1. Una paciente acude una semana después de una fluoroscopía prolongada con un área rectangular de piel enrojecida en la espalda. ¿Qué conducta corresponde?</p>
+          <div class="quiz-opts">
+            <label class="quiz-opt"><input type="radio" name="q1" value="a" /><span>Tranquilizarla asegurando que la radiación diagnóstica o guiada por imagen no produce lesiones en la piel.</span></label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="b" /><span>Considerar una lesión cutánea por radiación, documentarla (ubicación, aspecto, fecha, procedimiento) y derivarla para seguimiento.</span></label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="c" /><span>Esperar tres meses sin registrar nada y reevaluar solo si la lesión aumenta de tamaño.</span></label>
+          </div>
+          <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-item" data-q="q2" data-correct="c">
+          <p class="quiz-q">2. Un paciente con 2 TC de abdomen y 2 Rx de tórax en el año pregunta si «ya pasó el límite». ¿Qué explicación es rigurosa según ICRP 103?</p>
+          <div class="quiz-opts">
+            <label class="quiz-opt"><input type="radio" name="q2" value="a" /><span>Sumar sus dosis y compararlas contra 1 mSv/año o 20 mSv/año para indicarle si aprobó o superó el tope médico.</span></label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="b" /><span>Decirle que los estudios realizados en un mismo año no se suman ni influyen en la probabilidad a largo plazo.</span></label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="c" /><span>Explicarle que para fines de protección se asume que el efecto que le preocupa no tiene un umbral por debajo del cual el riesgo sea nulo, y que lo que corresponde es justificar cada estudio futuro.</span></label>
+          </div>
+          <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-item" data-q="q3" data-correct="a">
+          <p class="quiz-q">3. ¿Por qué NO se debe usar milisievert (mSv) para descartar una lesión cutánea por fluoroscopía?</p>
+          <div class="quiz-opts">
+            <label class="quiz-opt"><input type="radio" name="q3" value="a" /><span>Porque el mSv promedia el cuerpo entero (riesgo estocástico), mientras que la piel responde a la dosis absorbida local medida en gray (Gy).</span></label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="b" /><span>Porque el gray (Gy) solo aplica a ecografía y resonancia magnética.</span></label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="c" /><span>Porque 1 mSv equivale siempre exactamente a 10 Gy en procedimientos prolongados.</span></label>
+          </div>
+          <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-item" data-q="q4" data-correct="b">
+          <p class="quiz-q">4. Una colega pregunta si un paciente recién salido de una radiografía de tórax «queda emitiendo radiación». ¿Cuál es la distinción correcta?</p>
+          <div class="quiz-opts">
+            <label class="quiz-opt"><input type="radio" name="q4" value="a" /><span>Sí, durante unas horas los pacientes quedan cargados tras cualquier radiografía.</span></label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="b" /><span>Un equipo de rayos X solo emite mientras está encendido; la contaminación con material radiactivo ocurre en medicina nuclear, no en radiografía ni tomografía.</span></label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="c" /><span>Nunca existe ningún escenario en salud donde pueda quedar material radiactivo en un paciente.</span></label>
+          </div>
+          <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="score-bar no-print">
+        <span id="quizScore">Autochequeo: 0 de 4 correctas</span>
+        <button type="button" class="btn btn-secondary" id="resetQuizBtn">Reiniciar autochequeo</button>
+      </div>
+    </section>
+
+    <!-- Magnitudes + FDA -->
+    <section class="card" id="magnitudes">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Referencia de bolsillo · M2</div>
+          <h2>Dos magnitudes que no se mezclan y umbrales típicos de piel</h2>
+        </div>
+      </div>
+
+      <table class="ref-table" style="margin-bottom:22px;" aria-label="Comparación entre dosis absorbida y dosis efectiva">
+        <thead>
+          <tr>
+            <th style="width:20%;">Magnitud</th>
+            <th style="width:18%;">Unidad</th>
+            <th style="width:31%;">Para qué sirve</th>
+            <th style="width:31%;">Para qué NO sirve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dosis absorbida</strong><br /><small style="color:#0E3E74;">Efectos deterministas</small></td>
+            <td class="mono">gray (Gy)</td>
+            <td>Comparar con umbrales de reacción tisular en un punto concreto de tejido (piel).</td>
+            <td>Comparar estudios distintos entre sí ni expresar probabilidad de cáncer.</td>
+          </tr>
+          <tr>
+            <td><strong>Dosis efectiva</strong><br /><small style="color:#0E3E74;">Efectos estocásticos</small></td>
+            <td class="mono">sievert (Sv) / mSv</td>
+            <td>Dar un orden de magnitud (ej. años de fondo natural) y comparar procedimientos.</td>
+            <td>Compararla con un umbral cutáneo ni estimar el riesgo exacto de una persona concreta.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="qa-col-label" style="margin-bottom:8px;">Umbrales típicos de reacciones cutáneas por fluoroscopía (referencia FDA)</div>
+      <table class="ref-table" aria-label="Umbrales típicos de lesiones cutáneas por fluoroscopía">
+        <thead>
+          <tr>
+            <th style="width:22%;">Dosis local típica</th>
+            <th style="width:46%;">Reacción en la piel</th>
+            <th style="width:32%;">Tiempo habitual de aparición</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">2 Gy</td><td>Eritema (enrojecimiento) transitorio temprano</td><td>Horas</td></tr>
+          <tr><td class="mono">3 Gy</td><td>Caída temporal del pelo (epilación)</td><td>~3 semanas</td></tr>
+          <tr><td class="mono">11 Gy</td><td>Atrofia de la piel</td><td>&gt; 14 semanas</td></tr>
+          <tr><td class="mono">12 Gy</td><td>Telangiectasias (arañitas vasculares)</td><td>&gt; 1 año</td></tr>
+          <tr><td class="mono">18 Gy</td><td>Necrosis de la piel</td><td>≥ 10 semanas</td></tr>
+        </tbody>
+      </table>
+
+      <p class="cite">
+        <strong>Aviso clínico y fuentes:</strong> Son umbrales <em>típicos</em> (FDA, lesiones cutáneas por fluoroscopía); su aparición depende también de la tasa de dosis, el fraccionamiento, la edad del paciente y el sitio expuesto. Fondo natural de referencia: <strong>2.4 mSv/año</strong> (UNSCEAR). Modelo prudente lineal sin umbral para fines de protección y no aplicación de límites anuales (1 mSv público / 20 mSv laboral prom. 5 años) a pacientes con estudios indicados: <strong>ICRP 103</strong>.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <strong>© 2026 Sciovanta Academy</strong> · <em>«Conocimiento de vanguardia»</em> · Curso: Protección Radiológica para Personal de Salud<br />
+      Hospital General San Rafael es una institución ficticia con fines educativos.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sciovanta-m2-kit-v1";
+      const FEEDBACK = {
+        q1: {
+          ok: "Correcto. Pensar en radiación, documentar y derivar permite estimar la dosis local y dar seguimiento oportuno a una posible reacción tisular.",
+          no: "No es la opción adecuada. La fluoroscopía prolongada sí puede superar el umbral de la piel; descartarlo o esperar meses sin registro impide el seguimiento."
+        },
+        q2: {
+          ok: "Correcto. Ningún límite anual (1 o 20 mSv) aplica a pacientes; se asume un modelo sin umbral para fines de protección y cada estudio nuevo se justifica.",
+          no: "Revisa el criterio ICRP 103. Los límites anuales son para público y trabajadores, no para pacientes; tampoco es correcto negar que las exposiciones suman."
+        },
+        q3: {
+          ok: "Correcto. Una dosis efectiva moderada (mSv) puede coexistir con una dosis absorbida alta en un único campo de piel (Gy).",
+          no: "Recuerda: el mSv promedia el cuerpo entero; para evaluar una reacción tisular en un punto de la piel necesitas la dosis absorbida en gray (Gy)."
+        },
+        q4: {
+          ok: "Correcto. Separar irradiación externa (equipos de rayos X) de contaminación interna (medicina nuclear) aclara la duda con rigor.",
+          no: "Los equipos de rayos X no dejan material radiactivo en el paciente; la contaminación solo aplica cuando se introduce o deposita material radiactivo (ej. medicina nuclear)."
+        }
+      };
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+        catch (e) { return {}; }
+      }
+
+      let state = loadState();
+      const saveStatus = document.getElementById("saveStatus");
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (saveStatus) saveStatus.textContent = "Guardado automáticamente";
+        } catch (e) {
+          if (saveStatus) saveStatus.textContent = "Usa Imprimir / Guardar PDF para conservar";
+        }
+      }
+
+      // Bind textareas & checkboxes
+      const fields = document.querySelectorAll("[data-f]");
+      fields.forEach((el) => {
+        const key = el.getAttribute("data-f");
+        if (el.type === "checkbox") el.checked = !!state[key];
+        else if (state[key] !== undefined) el.value = state[key];
+
+        const handler = () => {
+          state[key] = el.type === "checkbox" ? el.checked : el.value;
+          saveState();
+        };
+        el.addEventListener("input", handler);
+        el.addEventListener("change", handler);
+      });
+
+      // Clear button
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        if (!window.confirm("¿Borrar tus tres versiones y las casillas marcadas en este kit?")) return;
+        const quizKeep = state._quiz || {};
+        state = { _quiz: quizKeep };
+        fields.forEach((el) => {
+          if (el.type === "checkbox") el.checked = false;
+          else el.value = "";
+        });
+        saveState();
+        if (saveStatus) saveStatus.textContent = "Kit en blanco";
+      });
+
+      // Copy buttons
+      function copyText(text, btn) {
+        const orig = btn.textContent;
+        const done = () => {
+          btn.textContent = "Copiado";
+          btn.classList.add("copied");
+          setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          });
+        }
+      }
+
+      document.querySelectorAll(".btn-copy[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const el = document.getElementById(this.dataset.copyTarget);
+          if (el) copyText(el.textContent.trim(), this);
+        });
+      });
+
+      // Interactive Self-Check Quiz
+      const quizItems = document.querySelectorAll(".quiz-item");
+      const scoreEl = document.getElementById("quizScore");
+      state._quiz = state._quiz || {};
+
+      function renderQuizState() {
+        let correctCount = 0;
+        quizItems.forEach((item) => {
+          const q = item.dataset.q;
+          const ans = item.dataset.correct;
+          const picked = state._quiz[q];
+          const fb = item.querySelector(".quiz-fb");
+          item.querySelectorAll(".quiz-opt").forEach((lbl) => {
+            const inp = lbl.querySelector("input");
+            lbl.classList.remove("is-correct", "is-wrong");
+            if (picked) {
+              inp.checked = inp.value === picked;
+              if (inp.value === picked && picked === ans) lbl.classList.add("is-correct");
+              if (inp.value === picked && picked !== ans) lbl.classList.add("is-wrong");
+            } else {
+              inp.checked = false;
+            }
+          });
+          if (picked) {
+            const ok = picked === ans;
+            if (ok) correctCount += 1;
+            fb.className = "quiz-fb show " + (ok ? "ok" : "no");
+            fb.textContent = FEEDBACK[q][ok ? "ok" : "no"];
+          } else {
+            fb.className = "quiz-fb";
+            fb.textContent = "";
+          }
+        });
+        if (scoreEl) scoreEl.textContent = "Autochequeo: " + correctCount + " de " + quizItems.length + " correctas";
+      }
+
+      quizItems.forEach((item) => {
+        item.addEventListener("change", (e) => {
+          if (e.target && e.target.type === "radio") {
+            state._quiz[item.dataset.q] = e.target.value;
+            saveState();
+            renderQuizState();
+          }
+        });
+      });
+
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        state._quiz = {};
+        saveState();
+        renderQuizState();
+      });
+
+      renderQuizState();
+    })();
+  </script>
+</body>
+</html>
